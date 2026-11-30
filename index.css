@@ -598,3 +598,136 @@ audio {
         text-align: left;
     }
 }
+
+/* =====================================================
+   ÉLÉMENTS GÉNÉRIQUES DU CONTENU
+   (liens, titres, paragraphes, listes, messages)
+   Le HTML généré par PHP n'a pas de classes sur ces
+   éléments : on les cible via .content
+   ===================================================== */
+
+/* === Titres de page === */
+.content h2,
+.content h3 {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--p5-white);
+    background: var(--p5-black);
+    padding: 6px 30px 4px;
+    transform: skewX(var(--skew)) rotate(-1deg);
+    clip-path: polygon(0 8%, 100% 0, 97% 100%, 2% 92%);
+    border-left: 10px solid var(--p5-red);
+    text-shadow: 3px 3px 0 var(--p5-red);
+}
+
+.content h2 { font-size: 2rem; }
+.content h3 { font-size: 1.5rem; }
+
+/* === Paragraphes === */
+.content p {
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--p5-white);
+    text-shadow: 2px 2px 0 var(--p5-black);
+    margin: 6px 0;
+}
+
+.content p small {
+    display: inline-block;
+    background: var(--p5-black);
+    color: var(--text-muted);
+    padding: 4px 14px;
+    border-left: 4px solid var(--p5-red);
+    text-shadow: none;
+}
+
+.content strong {
+    color: var(--p5-red);
+    background: var(--p5-white);
+    padding: 0 8px;
+    text-shadow: none;
+    display: inline-block;
+    transform: skewX(var(--skew));
+}
+
+/* === Listes (menus de choix) === */
+.content ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 6px 0;
+}
+
+.content li {
+    color: var(--p5-white);
+}
+
+.content ul li a::before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 12px;
+    color: var(--p5-red);
+    transition: color var(--transition), transform var(--transition);
+}
+
+.content ul li a:hover::before {
+    color: var(--p5-black);
+    transform: translateX(4px);
+}
+
+/* === Liens = boutons P5 === */
+.content a {
+    display: inline-block;
+    position: relative;
+    background: var(--p5-black);
+    color: var(--p5-white);
+    text-decoration: none;
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 10px 30px;
+    border-left: 8px solid var(--p5-red);
+    box-shadow: 5px 5px 0 var(--p5-red);
+    clip-path: polygon(0 10%, 100% 0, 97% 90%, 3% 100%);
+    transform: skewX(var(--skew));
+    transition: all var(--transition);
+}
+
+.content a:hover {
+    background: var(--p5-red);
+    color: var(--p5-white);
+    border-left-color: var(--p5-white);
+    box-shadow: 5px 5px 0 var(--p5-white);
+    text-shadow: 2px 2px 0 var(--p5-black);
+    transform: skewX(var(--skew)) translateX(10px) scale(1.06);
+}
+
+.content a:active {
+    transform: skewX(var(--skew)) scale(0.96);
+}
+
+.content a:visited {
+    color: var(--p5-white);
+}
+
+/* Les liens dans un formulaire gardent le même style */
+form a {
+    align-self: flex-start;
+}
+
+/* === Mobile === */
+@media (max-width: 700px) {
+    .content h2 { font-size: 1.5rem; }
+    .content h3 { font-size: 1.2rem; }
+    .content a  { font-size: 1rem; padding: 8px 20px; }
+}

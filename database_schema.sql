@@ -1,7 +1,5 @@
 -- Schéma de base de données pour DeefyApp
--- Créer la base de données si elle n'existe pas
-CREATE DATABASE IF NOT EXISTS deefyapp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE deefyapp;
+USE e11281u;
 
 -- Table des playlists
 DROP TABLE IF EXISTS `playlist`;

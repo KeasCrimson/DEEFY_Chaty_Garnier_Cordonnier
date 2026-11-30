@@ -1,22 +1,44 @@
+/* =====================================================
+   THEME : PERSONA 5 ROYAL
+   Rouge #e60012 / Noir #0a0a0a / Blanc
+   Formes anguleuses, texte italique en majuscules,
+   éléments penchés, trame de points (halftone)
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;700&display=swap');
+
 /* ================== VARIABLES ================== */
 :root {
-    --bg-overlay: rgba(10, 10, 25, 0.75);
-    --accent1: #6c63ff;   /* Violet */
-    --accent2: #00d4ff;   /* Bleu néon */
-    --text: #ffffff;
-    --text-muted: #b0b0d0;
-    --radius: 14px;
-    --shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-    --transition: 0.3s ease;
-    --gradient: linear-gradient(135deg, var(--accent1), var(--accent2));
+    --p5-red: #e60012;
+    --p5-red-dark: #8a000b;
+    --p5-black: #0a0a0a;
+    --p5-grey: #1a1a1a;
+    --p5-white: #ffffff;
+
+    --bg-overlay: rgba(0, 0, 0, 0.72);
+    --accent1: var(--p5-red);
+    --accent2: var(--p5-white);
+    --text: var(--p5-white);
+    --text-muted: #c9c9c9;
+    --radius: 0;
+    --shadow: 6px 6px 0 var(--p5-red);
+    --transition: 0.2s cubic-bezier(.2, .9, .3, 1.3);
+    --gradient: var(--p5-red);
     --padding-section: 60px;
+
+    --font-title: "Anton", "Impact", "Arial Narrow Bold", sans-serif;
+    --font-body: "Oswald", "Arial Narrow", "Segoe UI", sans-serif;
+
+    --skew: -8deg;
+    --cut: polygon(0 6%, 100% 0, 98% 94%, 2% 100%);
+    --cut-sm: polygon(0 0, 100% 8%, 97% 100%, 3% 92%);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: "Poppins", "Segoe UI", sans-serif;
+    font-family: var(--font-body);
 }
 
 body {
@@ -24,7 +46,15 @@ body {
     color: var(--text);
     position: relative;
     overflow-x: hidden;
+    background: var(--p5-black);
 }
+
+/* Barre de défilement style P5 */
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--p5-black); }
+::-webkit-scrollbar-thumb { background: var(--p5-red); border: 2px solid var(--p5-black); }
+
+::selection { background: var(--p5-red); color: #fff; }
 
 #bg-video {
     position: fixed;
@@ -34,13 +64,19 @@ body {
     height: 100%;
     object-fit: cover;
     z-index: -2;
+    filter: grayscale(1) contrast(1.3) brightness(0.7);
 }
 
+/* Overlay : noir + trame de points rouges + coin rouge diagonal */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
-    background: var(--bg-overlay);
+    background:
+        radial-gradient(circle, rgba(230, 0, 18, 0.35) 1.5px, transparent 2px) 0 0 / 14px 14px,
+        linear-gradient(115deg, transparent 0 62%, rgba(230, 0, 18, 0.55) 62% 64%, transparent 64% 100%),
+        linear-gradient(115deg, rgba(230, 0, 18, 0.25) 0 18%, transparent 18% 100%),
+        var(--bg-overlay);
     z-index: -1;
 }
 
@@ -55,52 +91,101 @@ body::before {
     padding-bottom: 60px;
 }
 
+/* ================== TITRE ================== */
 h1 {
-    font-size: 2.8rem;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin: var(--padding-section) 0 30px;
+    position: relative;
+    font-family: var(--font-title);
+    font-size: 3.2rem;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--p5-white);
+    background: var(--p5-black);
+    padding: 10px 50px 6px;
+    margin: var(--padding-section) 0 40px;
     text-align: center;
-    text-shadow: 0 0 25px rgba(108, 99, 255, 0.3);
+    transform: rotate(-3deg) skewX(var(--skew));
+    clip-path: polygon(0 10%, 100% 0, 97% 100%, 3% 90%);
+    text-shadow: 4px 4px 0 var(--p5-red);
+    -webkit-text-fill-color: initial;
+    border: none;
+    filter: drop-shadow(8px 8px 0 var(--p5-red));
 }
 
+h1::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--p5-red);
+    z-index: -1;
+    transform: translate(10px, 8px);
+}
+
+/* ================== NAVIGATION ================== */
 nav {
     position: sticky;
     top: 20px;
     z-index: 10;
-    background: rgba(25, 25, 55, 0.7);
-    border: 1px solid rgba(108, 99, 255, 0.3);
-    border-radius: 50px;
-    box-shadow: var(--shadow);
-    padding: 16px 40px;
-    margin-bottom: 40px;
+    background: var(--p5-black);
+    border: none;
+    border-bottom: 4px solid var(--p5-red);
+    border-radius: 0;
+    box-shadow: 8px 8px 0 var(--p5-red);
+    padding: 14px 40px;
+    margin-bottom: 50px;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 35px;
-    backdrop-filter: blur(12px);
+    gap: 25px;
+    transform: rotate(-1.2deg);
+    clip-path: polygon(0 0, 100% 6%, 99% 100%, 1% 94%);
     transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 nav a {
-    color: var(--text-muted);
+    color: var(--p5-white);
     text-decoration: none;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    padding: 10px 20px;
-    border-radius: 25px;
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 8px 24px;
+    border-radius: 0;
     position: relative;
-    transition: all 0.3s ease;
+    transform: skewX(var(--skew));
+    transition: all var(--transition);
 }
 
-nav a:hover, nav a.active {
-    background: var(--gradient);
-    color: #fff;
-    box-shadow: 0 0 20px rgba(108, 99, 255, 0.6);
-    text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+nav a:hover,
+nav a.active {
+    background: var(--p5-red);
+    color: var(--p5-white);
+    box-shadow: 4px 4px 0 var(--p5-white);
+    text-shadow: 2px 2px 0 var(--p5-black);
+    transform: skewX(var(--skew)) scale(1.12) rotate(2deg);
 }
 
+nav a.active {
+    background: var(--p5-white);
+    color: var(--p5-black);
+    box-shadow: 4px 4px 0 var(--p5-red);
+    text-shadow: none;
+}
+
+nav a.active::before {
+    content: "▶";
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--p5-red);
+    font-size: 0.9rem;
+}
+
+/* ================== CONTENU ================== */
 .content {
     width: 85%;
     max-width: 1100px;
@@ -110,14 +195,27 @@ nav a:hover, nav a.active {
     gap: 40px;
 }
 
+/* ================== FORMULAIRES ================== */
 form {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    background-color: rgba(30, 30, 60, 0.85);
-    padding: 30px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
+    background-color: var(--p5-black);
+    padding: 35px 40px;
+    border-radius: 0;
+    border-left: 10px solid var(--p5-red);
+    box-shadow: 10px 10px 0 var(--p5-red);
+    clip-path: polygon(0 0, 100% 2%, 99% 100%, 1% 98%);
+    transform: rotate(-0.6deg);
+}
+
+form label {
+    font-family: var(--font-title);
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--p5-white);
+    text-shadow: 2px 2px 0 var(--p5-red);
 }
 
 form input[type="text"],
@@ -125,59 +223,92 @@ form input[type="password"],
 form input[type="email"],
 form input[type="number"],
 form input[type="date"],
-form input[type="file"] {
-    background-color: rgba(40, 40, 70, 0.85);
-    border: 1px solid rgba(108, 99, 255, 0.4);
-    border-radius: var(--radius);
+form input[type="file"],
+form select,
+form textarea {
+    background-color: var(--p5-white);
+    border: 3px solid var(--p5-black);
+    outline: 2px solid var(--p5-red);
+    border-radius: 0;
     padding: 12px 18px;
-    color: var(--text);
-    font-size: 1rem;
+    color: var(--p5-black);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 500;
+    transform: skewX(-4deg);
     transition: all var(--transition);
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 form input:focus,
 form select:focus,
 form textarea:focus {
-    outline: none;
-    border-color: var(--accent2);
-    box-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+    outline: 3px solid var(--p5-red);
+    background-color: #fff3f3;
+    border-color: var(--p5-red);
+    box-shadow: 6px 6px 0 var(--p5-red);
+    transform: skewX(-4deg) translate(-3px, -3px);
 }
 
+/* ================== BOUTONS ================== */
 button, .btn {
-    background: var(--gradient);
-    color: #fff;
+    position: relative;
+    background: var(--p5-red);
+    color: var(--p5-white);
     border: none;
-    border-radius: var(--radius);
-    padding: 12px 20px;
+    border-radius: 0;
+    padding: 12px 34px;
     cursor: pointer;
-    font-weight: 600;
-    transition: transform var(--transition), box-shadow var(--transition);
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 var(--p5-black);
+    clip-path: polygon(0 12%, 100% 0, 96% 88%, 4% 100%);
+    transform: skewX(var(--skew));
+    transition: transform var(--transition), background var(--transition), color var(--transition);
 }
 
 button:hover, .btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 20px rgba(108, 99, 255, 0.6);
+    background: var(--p5-white);
+    color: var(--p5-black);
+    text-shadow: none;
+    transform: skewX(var(--skew)) scale(1.1) rotate(-2deg);
+    box-shadow: none;
 }
 
+button:active, .btn:active {
+    transform: skewX(var(--skew)) scale(0.95);
+}
+
+/* ================== AUDIO NATIF ================== */
 audio {
     width: 100%;
     margin-top: 15px;
-    filter: invert(1) hue-rotate(180deg);
-    border-radius: var(--radius);
+    filter: grayscale(1) contrast(1.4);
+    border-radius: 0;
 }
 
 /* ================== RESPONSIVE ================== */
 @media (max-width: 700px) {
     nav {
         flex-wrap: wrap;
-        gap: 15px;
+        gap: 12px;
         padding: 15px 20px;
-        border-radius: 20px;
+        border-radius: 0;
     }
 
     nav a {
-        font-size: 0.95rem;
-        padding: 10px 14px;
+        font-size: 1rem;
+        padding: 8px 14px;
     }
 
     .content {
@@ -186,15 +317,19 @@ audio {
     }
 
     h1 {
-        font-size: 2rem;
-        margin: 40px 0 15px;
+        font-size: 2.1rem;
+        padding: 8px 25px 4px;
+        margin: 40px 0 25px;
+    }
+
+    form {
+        padding: 25px 20px;
     }
 }
 
-/* ============================================
-   STYLE HARMONISÉ - PLAYLISTS & LECTEURS AUDIO
-   Inspiré des formulaires DeefyApp
-   ============================================ */
+/* =====================================================
+   PLAYLISTS & LECTEURS AUDIO  (style menu P5R)
+   ===================================================== */
 
 /* === Conteneur principal === */
 .audiolist {
@@ -205,54 +340,105 @@ audio {
 
 /* === Carte de piste === */
 .audio-track {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    padding: 20px 25px;
-    margin: 18px 0;
-    border-radius: 16px;
-    border: 1px solid rgba(108, 99, 255, 0.3);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
-    transition: all 0.3s ease;
+    position: relative;
+    background: var(--p5-black);
+    padding: 20px 28px;
+    margin: 22px 0;
+    border-radius: 0;
+    border: none;
+    border-left: 12px solid var(--p5-red);
+    box-shadow: 8px 8px 0 var(--p5-red);
+    clip-path: var(--cut);
+    transform: skewX(-3deg);
+    transition: all var(--transition);
     display: flex;
     gap: 20px;
     align-items: flex-start;
+    overflow: hidden;
 }
 
+/* Trame de points dans le coin */
+.audio-track::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 180px;
+    height: 100%;
+    background: radial-gradient(circle, rgba(230, 0, 18, 0.55) 1.5px, transparent 2px) 0 0 / 10px 10px;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent);
+    mask-image: linear-gradient(to left, #000, transparent);
+    pointer-events: none;
+}
+
+/* Au survol : la carte devient rouge, comme une sélection de menu */
 .audio-track:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 35px rgba(99, 132, 255, 0.45);
-    border: 1px solid rgba(99, 132, 255, 0.6);
+    background: var(--p5-red);
+    transform: skewX(-3deg) translateX(14px) scale(1.02);
+    box-shadow: 8px 8px 0 var(--p5-white);
+    border-left-color: var(--p5-white);
+    border: none;
+    border-left: 12px solid var(--p5-white);
+}
+
+.audio-track:hover::after {
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.5) 1.5px, transparent 2px) 0 0 / 10px 10px;
 }
 
 /* === Numéro de piste === */
 .track-number {
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: #6c63ff;
-    min-width: 40px;
+    font-family: var(--font-title);
+    font-size: 2.2rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--p5-white);
+    -webkit-text-stroke: 1px var(--p5-red);
+    text-shadow: 3px 3px 0 var(--p5-red);
+    min-width: 50px;
     text-align: center;
-    padding-top: 6px;
+    padding-top: 0;
+    line-height: 1;
+}
+
+.audio-track:hover .track-number {
+    text-shadow: 3px 3px 0 var(--p5-black);
+    -webkit-text-stroke: 1px var(--p5-black);
 }
 
 /* === Informations de la piste === */
 .track-info {
     flex: 1;
+    position: relative;
+    z-index: 1;
 }
 
 .track-title {
-    font-size: 1.3rem;
-    color: #ffffff;
+    font-family: var(--font-title);
+    font-size: 1.7rem;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: uppercase;
+    color: var(--p5-white);
     margin: 0 0 8px 0;
-    font-weight: 600;
-    letter-spacing: 0.5px;
+    letter-spacing: 1.5px;
+    text-shadow: 2px 2px 0 var(--p5-red);
+}
+
+.audio-track:hover .track-title {
+    text-shadow: 2px 2px 0 var(--p5-black);
 }
 
 .track-artist {
-    color: #00bfff;
-    font-size: 1.05rem;
+    display: inline-block;
+    background: var(--p5-white);
+    color: var(--p5-black);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 2px 14px;
     margin: 4px 0 10px;
-    font-weight: 500;
+    transform: skewX(var(--skew));
 }
 
 .track-details {
@@ -265,8 +451,16 @@ audio {
 
 .track-duration,
 .track-date {
-    color: #b5b5b5;
+    color: var(--text-muted);
     font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.audio-track:hover .track-duration,
+.audio-track:hover .track-date {
+    color: var(--p5-white);
 }
 
 /* ============================================
@@ -287,85 +481,105 @@ audio {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 15px 25px;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-    border-radius: 14px;
-    border: 1px solid rgba(108, 99, 255, 0.3);
-    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
-    transition: all 0.3s ease;
+    padding: 14px 25px;
+    background: var(--p5-white);
+    border-radius: 0;
+    border: none;
+    border-bottom: 5px solid var(--p5-black);
+    box-shadow: 5px 5px 0 var(--p5-black);
+    clip-path: var(--cut-sm);
+    transition: all var(--transition);
 }
 
 .audio-controls:hover {
-    box-shadow: 0 10px 35px rgba(99, 132, 255, 0.35);
-    transform: translateY(-3px);
+    box-shadow: 8px 8px 0 var(--p5-black);
+    transform: translate(-2px, -3px);
 }
 
 /* === Bouton Play / Pause === */
 .play-btn {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #6c63ff 0%, #00bfff 100%);
+    width: 60px;
+    height: 60px;
+    border-radius: 0;
+    background: var(--p5-red);
     border: none;
-    color: white;
+    color: var(--p5-white);
     font-size: 22px;
+    text-shadow: 2px 2px 0 var(--p5-black);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.3s ease;
-    box-shadow: 0 6px 20px rgba(99, 132, 255, 0.5);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); /* losange */
+    transform: none;
+    padding: 0;
+    transition: all var(--transition);
+    box-shadow: none;
 }
 
 .play-btn:hover {
-    transform: scale(1.15);
-    box-shadow: 0 8px 30px rgba(99, 132, 255, 0.7);
+    background: var(--p5-black);
+    color: var(--p5-white);
+    text-shadow: 2px 2px 0 var(--p5-red);
+    transform: scale(1.2) rotate(8deg);
+    box-shadow: none;
 }
 
 .play-btn:active {
-    transform: scale(0.95);
+    transform: scale(0.9);
 }
 
 /* === Résumé de la playlist === */
 .summary {
-    background: rgba(255, 255, 255, 0.1) !important;
-    backdrop-filter: blur(16px) saturate(150%);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    padding: 25px !important;
-    border-radius: 14px;
-    margin-top: 30px !important;
+    position: relative;
+    background: var(--p5-white) !important;
+    padding: 25px 35px !important;
+    border-radius: 0;
+    margin-top: 40px !important;
     text-align: center;
-    font-size: 1.1rem;
-    color: #e0e0ff;
-    border: 1px solid rgba(108, 99, 255, 0.3);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--p5-black);
+    border: none;
+    border-left: 12px solid var(--p5-red);
+    box-shadow: 8px 8px 0 var(--p5-red);
+    clip-path: polygon(0 0, 100% 6%, 98% 100%, 2% 94%);
+    transform: rotate(1deg);
 }
 
-
 .summary strong {
-    color: #e94560;
+    color: var(--p5-red);
+    text-shadow: 1px 1px 0 var(--p5-black);
 }
 
 /* === Badges === */
 .badge {
     display: inline-block;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    padding: 4px 16px;
+    border-radius: 0;
+    font-family: var(--font-title);
+    font-size: 0.95rem;
+    font-weight: 400;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
     margin: 0 5px;
+    transform: skewX(var(--skew));
 }
 
 .badge.primary {
-    background: #e94560;
-    color: white;
+    background: var(--p5-red);
+    color: var(--p5-white);
+    box-shadow: 3px 3px 0 var(--p5-black);
 }
 
 .badge.secondary {
-    background: #00a2ff;
-    color: white;
+    background: var(--p5-black);
+    color: var(--p5-white);
+    box-shadow: 3px 3px 0 var(--p5-red);
 }
 
 /* === Responsive pour les pistes audio === */
@@ -373,8 +587,13 @@ audio {
     .audio-track {
         flex-direction: column;
         gap: 10px;
+        transform: skewX(-2deg);
     }
-    
+
+    .audio-track:hover {
+        transform: skewX(-2deg) translateX(6px);
+    }
+
     .track-number {
         text-align: left;
     }

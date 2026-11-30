@@ -18,19 +18,19 @@ class Psr4ClassLoader
         spl_autoload_register(array($this, 'loadClass'));
     }
 
-    public function loadClass($className)
+    public function loadClass($nomClasse)
     {
-        $len = strlen($this->prefix);
-        if (strncmp($this->prefix, $className, $len) !== 0) {
+        $longueurPrefixe = strlen($this->prefix);
+        if (strncmp($this->prefix, $nomClasse, $longueurPrefixe) !== 0) {
             return;
         }
 
-        $relativeClass = substr($className, $len);
+        $classeRelative = substr($nomClasse, $longueurPrefixe);
 
-        $file = $this->baseDir . str_replace('\\', DIRECTORY_SEPARATOR, $relativeClass) . '.php';
+        $fichier = $this->baseDir . str_replace('\\', DIRECTORY_SEPARATOR, $classeRelative) . '.php';
 
-        if (file_exists($file)) {
-            require_once $file;
+        if (file_exists($fichier)) {
+            require_once $fichier;
         }
     }
 }

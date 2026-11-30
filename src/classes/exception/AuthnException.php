@@ -1,4 +1,7 @@
 <?php
+
 namespace iutnc\deefy\exception;
 
-class AuthnException extends \Exception {}
+class AuthnException extends \Exception
+{
+}

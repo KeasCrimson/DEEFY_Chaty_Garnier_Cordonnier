@@ -1,4 +1,7 @@
 <?php
+
 namespace iutnc\deefy\exception;
 
-class AttributException extends \Exception {}
+class AttributException extends \Exception
+{
+}

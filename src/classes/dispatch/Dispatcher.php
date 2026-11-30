@@ -2,62 +2,64 @@
 
 namespace iutnc\deefy\dispatch;
 
-use iutnc\deefy\action\DefaultAction;
-use iutnc\deefy\action\DisplayPlaylistAction;
-use iutnc\deefy\action\DisplayCurrentPlaylistAction;
 use iutnc\deefy\action\AddPlaylistAction;
 use iutnc\deefy\action\AddPodcastTrackAction;
 use iutnc\deefy\action\AddUserAction;
-use iutnc\deefy\action\SigninAction;
+use iutnc\deefy\action\DefaultAction;
+use iutnc\deefy\action\DisplayCurrentPlaylistAction;
+use iutnc\deefy\action\DisplayPlaylistAction;
 use iutnc\deefy\action\LogoutAction;
+use iutnc\deefy\action\SigninAction;
 
-class Dispatcher {
+class Dispatcher
+{
     protected $action;
 
-    public function __construct($a){
+    /** @var array<string, string> table "nom de l'action" => classe à instancier */
+    private array $routes = [
+        "default" => DefaultAction::class,
+        "playlist" => DisplayCurrentPlaylistAction::class,
+        "display-playlist" => DisplayPlaylistAction::class,
+        "display-current-playlist" => DisplayCurrentPlaylistAction::class,
+        "add-playlist" => AddPlaylistAction::class,
+        "add-track" => AddPodcastTrackAction::class,
+        "add-user" => AddUserAction::class,
+        "signin" => SigninAction::class,
+        "logout" => LogoutAction::class,
+    ];
+
+    public function __construct($a)
+    {
         $this->action = $a;
     }
 
-    public function run():void {
-        $actions = array(
-            "default" => DefaultAction::class,
-            "playlist" => DisplayCurrentPlaylistAction::class,
-            "display-playlist" => DisplayPlaylistAction::class,
-            "display-current-playlist" => DisplayCurrentPlaylistAction::class,
-            "add-playlist" => AddPlaylistAction::class,
-            "add-track" => AddPodcastTrackAction::class,
-            "add-user" => AddUserAction::class,
-            "signin" => SigninAction::class,
-            "logout" => LogoutAction::class
-        );
+    public function run(): void
+    {
+        // Action inconnue : on retombe sur la page d'accueil
+        $classe = $this->routes[$this->action] ?? DefaultAction::class;
 
-        if(isset($this->action) && isset($actions[$this->action])){
-            $a = $actions[$this->action];
-            $objA = new $a();
-            $this->renderPage($objA->execute());
-        }else{
-            $this->renderPage((new DefaultAction())->execute());
-        }
+        $this->renderPage((new $classe())->execute());
     }
 
-    private function renderPage(string $html){
+    private function renderPage(string $html)
+    {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-        
-        $userMenu = '';
-        $playlistMenu = '';
-        
+
+        $menuUtilisateur = '';
+        $menuPlaylist = '';
+
         if (isset($_SESSION['user'])) {
-            $userMenu = ' | <a href="?action=logout">Se déconnecter</a>';
+            $menuUtilisateur = ' | <a href="?action=logout">Se déconnecter</a>';
         }
-        
-        // Ajouter le lien vers la playlist courante si elle existe
+
+        // Lien vers la playlist courante, seulement s'il y en a une
         if (isset($_SESSION['current_playlist'])) {
-            $playlistMenu = ' | <a href="?action=playlist">Playlist courante</a>';
+            $menuPlaylist = ' | <a href="?action=playlist">Playlist courante</a>';
         }
-        
-        $menu = <<<HTML
+
+        $page = <<<HTML
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -78,9 +80,9 @@ class Dispatcher {
         
         <nav>
             <a href="?action=default">🏠 Accueil</a>
-            <a href="?action=add-playlist">➕ Créer une Playlist</a>{$playlistMenu}
+            <a href="?action=add-playlist">➕ Créer une Playlist</a>{$menuPlaylist}
             <a href="?action=add-user">👤 Inscription</a>
-            <a href="?action=signin">🔐 Connexion</a>{$userMenu}
+            <a href="?action=signin">🔐 Connexion</a>{$menuUtilisateur}
         </nav>
 
         <div class="content">
@@ -91,86 +93,86 @@ class Dispatcher {
     <script>
         // Gestion du lecteur audio personnalisé
         function togglePlay(audioId) {
-            const audio = document.getElementById(audioId);
-            const btn = event.target;
+            const lecteur = document.getElementById(audioId);
+            const bouton = event.target;
             
-            if (audio.paused) {
-                audio.play();
-                btn.textContent = '⏸';
+            if (lecteur.paused) {
+                lecteur.play();
+                bouton.textContent = '⏸';
             } else {
-                audio.pause();
-                btn.textContent = '▶';
+                lecteur.pause();
+                bouton.textContent = '▶';
             }
         }
         
         function toggleMute(audioId) {
-            const audio = document.getElementById(audioId);
-            const btn = event.target;
+            const lecteur = document.getElementById(audioId);
+            const bouton = event.target;
             
-            audio.muted = !audio.muted;
-            btn.textContent = audio.muted ? '🔇' : '🔊';
+            lecteur.muted = !lecteur.muted;
+            bouton.textContent = lecteur.muted ? '🔇' : '🔊';
         }
         
-        function changeVolume(audioId, value) {
-            const audio = document.getElementById(audioId);
-            audio.volume = value / 100;
+        function changeVolume(audioId, valeur) {
+            const lecteur = document.getElementById(audioId);
+            lecteur.volume = valeur / 100;
             
             // Mettre à jour la couleur du slider
-            const slider = event.target;
-            slider.style.setProperty('--volume-percent', value + '%');
+            const curseur = event.target;
+            curseur.style.setProperty('--volume-percent', valeur + '%');
         }
         
         function seek(event, audioId) {
-            const audio = document.getElementById(audioId);
-            const progressBar = event.currentTarget;
-            const clickX = event.offsetX;
-            const width = progressBar.offsetWidth;
-            const duration = audio.duration;
+            const lecteur = document.getElementById(audioId);
+            const barre = event.currentTarget;
+            const positionClic = event.offsetX;
+            const largeur = barre.offsetWidth;
+            const duree = lecteur.duration;
             
-            audio.currentTime = (clickX / width) * duration;
+            lecteur.currentTime = (positionClic / largeur) * duree;
         }
         
-        function formatTime(seconds) {
-            const mins = Math.floor(seconds / 60);
-            const secs = Math.floor(seconds % 60);
-            return mins + ':' + (secs < 10 ? '0' : '') + secs;
+        function formatTime(secondes) {
+            const minutes = Math.floor(secondes / 60);
+            const reste = Math.floor(secondes % 60);
+            return minutes + ':' + (reste < 10 ? '0' : '') + reste;
         }
         
         // Initialiser tous les lecteurs audio
         document.addEventListener('DOMContentLoaded', function() {
-            const audios = document.querySelectorAll('.custom-audio-player audio');
+            const lecteurs = document.querySelectorAll('.custom-audio-player audio');
             
-            audios.forEach(audio => {
-                const audioId = audio.id;
+            lecteurs.forEach(lecteur => {
+                const audioId = lecteur.id;
                 
                 // Mettre à jour le temps total quand les métadonnées sont chargées
-                audio.addEventListener('loadedmetadata', function() {
-                    const totalElement = document.getElementById('total-' + audioId);
-                    if (totalElement) {
-                        totalElement.textContent = formatTime(audio.duration);
+                lecteur.addEventListener('loadedmetadata', function() {
+                    const elementTotal = document.getElementById('total-' + audioId);
+                    if (elementTotal) {
+                        elementTotal.textContent = formatTime(lecteur.duration);
                     }
                 });
                 
                 // Mettre à jour la progression pendant la lecture
-                audio.addEventListener('timeupdate', function() {
-                    const currentElement = document.getElementById('current-' + audioId);
-                    const progressElement = document.getElementById('progress-' + audioId);
+                lecteur.addEventListener('timeupdate', function() {
+                    const elementCourant = document.getElementById('current-' + audioId);
+                    const elementProgression = document.getElementById('progress-' + audioId);
                     
-                    if (currentElement) {
-                        currentElement.textContent = formatTime(audio.currentTime);
+                    if (elementCourant) {
+                        elementCourant.textContent = formatTime(lecteur.currentTime);
                     }
                     
-                    if (progressElement && audio.duration) {
-                        const percent = (audio.currentTime / audio.duration) * 100;
-                        progressElement.style.width = percent + '%';
+                    if (elementProgression && lecteur.duration) {
+                        const pourcentage = (lecteur.currentTime / lecteur.duration) * 100;
+                        elementProgression.style.width = pourcentage + '%';
                     }
                 });
                 
                 // Réinitialiser le bouton play à la fin
-                audio.addEventListener('ended', function() {
-                    const btn = audio.parentElement.querySelector('.play-btn');
-                    if (btn) {
-                        btn.textContent = '▶';
+                lecteur.addEventListener('ended', function() {
+                    const bouton = lecteur.parentElement.querySelector('.play-btn');
+                    if (bouton) {
+                        bouton.textContent = '▶';
                     }
                 });
             });
@@ -179,6 +181,6 @@ class Dispatcher {
 </body>
 </html>
 HTML;
-        echo $menu;
+        echo $page;
     }
 }

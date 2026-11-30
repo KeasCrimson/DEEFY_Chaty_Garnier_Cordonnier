@@ -4,17 +4,17 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitf68df4b31b67381d62f77dff14a1c485
+class ComposerStaticInit54b565cccf634770c30e4db77ebb3e97
 {
     public static $prefixLengthsPsr4 = array (
-        'i' => 
+        'i' =>
         array (
             'iutnc\\deefy\\' => 12,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'iutnc\\deefy\\' => 
+        'iutnc\\deefy\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src/classes',
         ),
@@ -27,9 +27,9 @@ class ComposerStaticInitf68df4b31b67381d62f77dff14a1c485
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitf68df4b31b67381d62f77dff14a1c485::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitf68df4b31b67381d62f77dff14a1c485::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInitf68df4b31b67381d62f77dff14a1c485::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit54b565cccf634770c30e4db77ebb3e97::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit54b565cccf634770c30e4db77ebb3e97::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit54b565cccf634770c30e4db77ebb3e97::$classMap;
 
         }, null, ClassLoader::class);
     }

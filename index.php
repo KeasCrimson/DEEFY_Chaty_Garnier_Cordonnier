@@ -7,7 +7,7 @@ use iutnc\deefy\repository\DeefyRepository;
 
 DeefyRepository::setConfig('db.config.ini');
 
-$action = $_GET['action'] ?? 'default';
-$d = new Dispatcher($action);
+$nomAction = $_GET['action'] ?? 'default';
+$dispatcher = new Dispatcher($nomAction);
 
-$d->run();
+$dispatcher->run();
